@@ -27,10 +27,21 @@ function todo() {
 
         let span = document.createElement("span")
         span.innerHTML = element.id
-        span.style.backgroundColor = "pink"
+        span.style.color = "#bb8790"
 
         let span2 = document.createElement("span")
         span2.innerHTML = element.title;
+
+        // check box
+        const checkbox = document.createElement("input")
+        checkbox.type = "checkbox"
+        checkbox.checked = element.status;
+
+        checkbox.addEventListener("change", function () {
+            element.status = checkbox.checked;
+            localStorage.setItem("todolist", JSON.stringify(storage));
+        });
+
         // Delete button
         let deleteBtn = document.createElement("button");
         deleteBtn.textContent = "delete";
@@ -42,6 +53,13 @@ function todo() {
 
             li.remove();
         });
+        deleteBtn.style.margin = "10px"
+        deleteBtn.style.padding = "5px"
+        deleteBtn.style.backgroundColor = "red"
+        deleteBtn.style.color = "white"
+        deleteBtn.style.textDecoration = "none"
+        deleteBtn.style.border = "none"
+        deleteBtn.style.borderRadius = "10px"
 
         // Edit button
         let editBtn = document.createElement("button");
@@ -60,13 +78,20 @@ function todo() {
                 localStorage.setItem("list", JSON.stringify(storage));
             }
         });
+        editBtn.style.padding = "5px"
+        editBtn.style.backgroundColor = "lightblue"
+        editBtn.style.color = "white"
+        editBtn.style.textDecoration = "none"
+        editBtn.style.border = "none"
+        editBtn.style.borderRadius = "10px"
 
 
+        div.appendChild(checkbox)
         div.appendChild(span1)
         div.appendChild(span)
         div.appendChild(span2)
-        li.appendChild(deleteBtn)
-        li.appendChild(editBtn)
+        div.appendChild(deleteBtn)
+        div.appendChild(editBtn)
         li.appendChild(div)
         ul.appendChild(li)
 
