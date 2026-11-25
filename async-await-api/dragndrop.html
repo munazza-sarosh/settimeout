@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>drag and drop</title>
+</head>
+<style>
+    /* #div1,
+    #div2,
+    #div3,
+    #div4 {
+        float: left;
+        width: 200px;
+        height: 100px;
+        margin: 10px;
+        padding: 10px;
+        border: 1px solid black;
+    } */
+
+    #box1,
+    #box2,
+    #box3,
+    #box4 {
+        float: left;
+        width: 100px;
+        height: 200px;
+        margin: 10px;
+        padding: 10px;
+        border: 1px solid black;
+    }
+</style>
+
+<body>
+    <!-- <h1>Drag and Drop API</h1>
+
+    <p>Drag the image back and forth between the two div elements.</p>
+
+    <div id="div1" ondrop="dropHandler(event)" ondragover="dragoverHandler(event)">
+        <img id="img1" src="room-footer2.png" draggable="true" ondragstart="dragstartHandler(event)" width="200"
+            height="100">
+    </div>
+
+    <div id="div2" ondrop="dropHandler(event)" ondragover="dragoverHandler(event)"></div>
+    <div id="div3" ondrop="dropHandler(event)" ondragover="dragoverHandler(event)"></div>
+    <img id="img2" src="coffeebrew.jpg" draggable="true" ondragstart="dragstartHandler2(event)" width="100"
+        height="100">
+    <div id="div4" ondrop="dropHandler2(event)" ondragover="dragoverHandler(event)"></div> -->
+    <!-- two -->
+    <div id="box1" ondrop="drophandler(event)" ondragover="dragover(event)"></div>
+    <div id="box2" ondrop="drophandler(event)" ondragover="dragover(event)"></div>
+    <div id="box3" ondrop="drophandler(event)" ondragover="dragover(event)"></div>
+    <img id="cheetah" src="image1.jpg" alt="" draggable="true" ondragstart="dragstart(event)" width="100" height="200">
+    <div id="box4" ondrop="drophandler(event)" ondragover="dragover(event)"></div>
+    <img id="wolf" src="wolf.jpg" alt="" draggable="true" ondragstart="dragstart(event)" width="100" height="100">
+
+    <script src="dragndrop.js"></script>
+</body>
+
+</html>
