@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swappy</title>
+    <script src="https://unpkg.com/swapy/dist/swapy.min.js"></script>
+    <style>
+        /* li {
+            width: 100%;
+            height: 100px;
+            background-color: bisque;
+
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        div {
+            width: 70%;
+            height: 50px;
+            background-color: rgb(241, 118, 118);
+            border: 2px solid orange;
+        }
+
+        .biggboss {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 500px;
+            background-color: chocolate;
+        }
+
+        #divone {
+            background-color: beige;
+        }
+
+        #divtwo {
+            background-color: chocolate;
+        }
+
+        #divthree {
+            background-color: cornflowerblue;
+        }
+
+        #divfour {
+            background-color: chartreuse;
+        } */
+        li {
+            width: 100%;
+            height: 100px;
+            /* background-color: bisque; */
+
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        div {
+            width: 70%;
+            height: 50px;
+            border-radius: 10px;
+            border: 2px solid rgb(39, 94, 94);
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 50%;
+            background-color: #d1b1d785;
+        }
+
+        #one {
+            background-color: rgb(200, 200, 146);
+        }
+
+        #two {
+            background-color: rgb(206, 180, 161);
+        }
+
+        #three {
+            background-color: rgb(155, 170, 199);
+        }
+
+        #four {
+            background-color: rgb(125, 142, 109);
+        }
+
+        #five {
+            background-color: palevioletred;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- <div class="biggboss">
+        <ul>
+            <li data-swapy-slot="A">
+                <div id="divone" data-swapy-item="a"></div>
+            </li>
+            <li data-swapy-slot="B">
+                <div id="divtwo" data-swapy-item="b"></div>
+            </li>
+            <li data-swapy-slot="C">
+                <div id="divthree" data-swapy-item="c"></div>
+            </li>
+            <li data-swapy-slot="D">
+                <div id="divfour" data-swapy-item="d"></div>
+            </li>
+        </ul>
+    </div> -->
+
+    <div class="container">
+        <ul>
+            <li data-swapy-slot="one">
+                <div id="one" data-swapy-item="1"></div>
+            </li>
+            <li data-swapy-slot="two">
+                <div id="two" data-swapy-item="2"></div>
+            </li>
+            <li data-swapy-slot="three">
+                <div id="three" data-swapy-item="3"></div>
+            </li>
+            <li data-swapy-slot="four">
+                <div id="four" data-swapy-item="4"></div>
+            </li>
+            <li data-swapy-slot="five">
+                <div id="five" data-swapy-item="5"></div>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        // You can then use it like this
+        // const swapy = Swapy.createSwapy(
+        //     document.querySelector(".biggboss")
+        // );
+
+        // swapy.onSwap((event) => {
+        //     console.log(event.data);
+        // });
+
+        const swap = Swapy.createSwapy(
+            document.querySelector(".container")
+        )
+        swap.onSwap((event) => {
+            console.log(event.data);
+
+        })
+    </script>
+</body>
+
+</html>
