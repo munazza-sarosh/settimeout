@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>swapy</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/swapy/dist/swapy.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="one" data-swapy-slot="one">
+            <div class="box" data-swapy-item="box1"></div>
+        </div>
+        <div class="two" data-swapy-slot="two">
+            <div class="box2" data-swapy-item="box2"></div>
+        </div>
+        <div class="three" data-swapy-slot="three">
+            <div class="box3" data-swapy-item="box3"></div>
+        </div>
+        <div class="four" data-swapy-slot="four">
+            <div class="box4" data-swapy-item="box4"></div>
+        </div>
+    </div>
+    <script>
+        // const swapy = Swapy.createSwapy(
+        //     document.querySelector(".container")
+        // )
+        // swapy.onSwap((event => {
+        //     console.log(event);
+        // }))
+
+        const container = document.querySelector('.container')
+
+        const swapy = Swapy.createSwapy(container, {
+            // animation: 'dynamic',
+            swapMode: 'drop'
+        })
+    </script>
+</body>
+
+</html>
