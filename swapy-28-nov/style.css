@@ -1,0 +1,28 @@
+.container {
+    display: flex;
+    gap: 20px;
+}
+
+.one, .two,.three,.four {
+    width: 200px;
+    height: 200px;
+}
+
+.box1, .box2 ,.box3,.box4{
+    width: 100%;
+    height: 100%;
+}
+
+.box1 {
+    background-color: rgb(36, 2, 2);
+}
+
+.box2 {
+    background-color: rgb(4, 101, 72);
+}
+.box3{
+    background-color: rgb(132, 170, 203);
+}
+.box4{
+    background-color: pink;
+}

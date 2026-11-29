@@ -1,65 +1,52 @@
-//Empty array
-let listOftodo = JSON.parse(localStorage.getItem('tasklist')) || [];
+// container
+const container = document.createElement("div")
+container.className = "container"
 
-if (listOftodo.length === 0) {
-  for (let one = 1; one <= 10; one++) {
-    fetch(`https://jsonplaceholder.typicode.com/todos/${one}`)
-      .then(res => res.json())
-      .then(todo => {
-        listOftodo.push(todo);
+// one
+const one = document.createElement("div")
+one.className = "one"
+one.setAttribute("data-swapy-slot", "one")
 
-        localStorage.setItem(
-          'tasklist',
-          JSON.stringify(listOftodo)
-        );
+const box1 = document.createElement("div")
+box1.className = "box1"
+box1.setAttribute("data-swapy-item", "box1")
+one.appendChild(box1)
+// two
+const two = document.createElement("div")
+two.className = "two"
+two.setAttribute("data-swapy-slot", "two")
 
-        renderTodo(todo, todo.id);
-      });
-  }
-} else {
-  // Already saved → just show from localStorage
-  listOftodo.forEach(todo => {
-    renderTodo(todo, todo.id);
-  });
-}
-//Add a todo function
-function addTodo (event,editId) {
-  if (event.keyCode === 13 && event.target.value.trim() !== '') {
-    listOftodo = JSON.parse(localStorage.getItem('tasklist')) || []
-    let taskObj
-    
-    let editId = Number(input.dataset.editId)
-    if (input.dataset.editId) {
-      taskObj = { id: editId, title: input.value, completed: false }
-      listOftodo.push(taskObj)
-      delete input.dataset.editId
-    } else {
-        fetch('https://jsonplaceholder.typicode.com/todos',{
-        method: 'POST',
-        headers:{'Content-type':'application/json'},
-        body: JSON.stringify({id: Date.now(), title:event.target.value, completed:false})
-        })
-        .then(serverres => serverres.json())
-        .then(taskObj=>{
-            console.log(taskObj);
-            listOftodo.push(taskObj)
-            localStorage.setItem('tasklist', JSON.stringify(listOftodo))
-            renderTodo(taskObj, taskObj.id)
-        })
-    //   taskObj = {
-    //     id: Date.now(),
-    //     completed: false,
-    //     title: event.target.value
-    //   }
-      
-    }
-    localStorage.setItem('tasklist', JSON.stringify(listOftodo))
-    renderTodo(taskObj, taskObj.id)
-    event.target.value = ''
-  }
-}
-// Fetching form local storage for UI
-listOftodo = JSON.parse(localStorage.getItem('tasklist')) || []
-listOftodo.forEach(event => {
-  renderTodo(event, event.id)
-})
+const box2 = document.createElement("div")
+box2.className = "box2"
+box2.setAttribute("data-swapy-item", "box2")
+two.appendChild(box2)
+
+
+// three
+const three = document.createElement("div")
+three.className = "three"
+three.setAttribute("data-swapy-slot", "three")
+
+const box3 = document.createElement("div")
+box3.className = "box3"
+box3.setAttribute("data-swapy-item", "box3")
+three.appendChild(box3)
+// four
+const four = document.createElement("div")
+four.className = "four"
+four.setAttribute("data-swapy-slot", "four")
+
+const box4 = document.createElement("div")
+box4.className = "box4"
+box4.setAttribute("data-swapy-item", "box4")
+four.appendChild(box4)
+
+container.appendChild(one)
+container.appendChild(two)
+container.appendChild(three)
+container.appendChild(four)
+document.body.appendChild(container)
+
+const swapy = Swapy.createSwapy(container, {
+  swapMode: 'drop'
+});
